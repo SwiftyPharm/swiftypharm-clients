@@ -61,15 +61,15 @@ p{max-width:68ch}
 
 /* ── En-tête ── */
 .entete{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--trait)}
-.entete .conteneur{display:flex;align-items:center;gap:28px;height:68px}
+.entete .conteneur{display:flex;align-items:center;gap:28px;height:68px;max-width:1240px}
 .marque{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--nuit);text-decoration:none;white-space:nowrap}
 .marque b{color:var(--action);font-weight:800}
 .marque span{font-weight:600;color:var(--doux);font-size:14px;margin-left:8px;letter-spacing:0}
 .nav{display:flex;gap:22px;margin-left:auto}
-.nav a{color:var(--nuit);text-decoration:none;font-size:14.5px;font-weight:600}
+.nav a{color:var(--nuit);text-decoration:none;font-size:14.5px;font-weight:600;white-space:nowrap}
 .nav a:hover{color:var(--action)}
 .entete .btn{min-height:42px;padding:0 20px;font-size:14.5px;white-space:nowrap;flex-shrink:0}
-@media (max-width:1100px){.nav{display:none}.entete .btn{margin-left:auto}}
+@media (max-width:1200px){.nav{display:none}.entete .btn{margin-left:auto}}
 .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:12px;border:1.5px solid var(--trait);background:#fff;color:var(--nuit);cursor:pointer}
 .menu-btn .menu-fermer{display:none}
 .menu-btn[aria-expanded="true"] .menu-ouvrir{display:none}
@@ -79,8 +79,8 @@ p{max-width:68ch}
 .menu-mobile ul{list-style:none;max-width:var(--largeur);margin:0 auto;padding:4px 24px 12px}
 .menu-mobile li + li{border-top:1px solid var(--trait)}
 .menu-mobile a{display:block;padding:14px 0;color:var(--nuit);font-weight:600;font-size:16px;text-decoration:none}
-@media (max-width:1100px){.menu-btn{display:inline-flex}}
-@media (min-width:1101px){.menu-mobile{display:none!important}}
+@media (max-width:1200px){.menu-btn{display:inline-flex}}
+@media (min-width:1201px){.menu-mobile{display:none!important}}
 .txt-court{display:none}
 @media (max-width:420px){.marque span{display:none}}
 @media (max-width:480px){.txt-long{display:none}.txt-court{display:inline}}
@@ -137,6 +137,39 @@ p{max-width:68ch}
   .fonctions{grid-template-columns:1fr;gap:48px}
   .telephone{position:relative;top:0;margin:0 auto;width:270px}
   .ecran{height:540px}
+}
+
+/* ── Démo du back office ── */
+.demo-cadre{margin-top:48px;border-radius:var(--rayon);border:1px solid var(--trait);background:#fff;overflow:hidden;box-shadow:0 36px 70px -36px rgba(0,0,70,.45)}
+.demo-barre{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;background:var(--brume);border-bottom:1px solid var(--trait)}
+.demo-points{display:flex;gap:7px;width:60px}
+.demo-points i{width:11px;height:11px;border-radius:50%;background:#d5d9e4}
+.demo-url{flex:1;max-width:380px;margin:0 auto;height:28px;border-radius:999px;background:#fff;border:1px solid var(--trait);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;color:var(--doux)}
+.demo-badge{width:60px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--nuit);background:#e3f5fb;border-radius:999px;padding:5px 0}
+.demo-ecran{position:relative;height:clamp(600px,82vh,780px);background:#f7f8fc}
+.demo-ecran picture{display:contents}
+.demo-apercu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.demo-ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .45s}
+.demo-ecran.pret iframe{opacity:1}
+.demo-ecran.pret .demo-apercu{visibility:hidden}
+.demo-lancer-zone{display:none}
+.demo-notes{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;list-style:none}
+.demo-notes li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--nuit)}
+.demo-notes svg{flex-shrink:0;color:var(--vert)}
+.demo-plein{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column}
+.demo-plein[hidden]{display:none}
+.demo-plein-barre{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;padding:0 8px 0 16px;padding-top:env(safe-area-inset-top,0px);background:var(--nuit);color:#fff;font-weight:700;font-size:15px;flex-shrink:0}
+.demo-plein-barre button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:none;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.demo-plein iframe{flex:1;width:100%;border:0;display:block}
+body.demo-ouverte{overflow:hidden}
+@media (max-width:899px){
+  .demo-cadre{margin-top:36px}
+  .demo-barre{display:none}
+  .demo-ecran{height:auto;aspect-ratio:780/1200;max-height:640px}
+  .demo-ecran iframe{display:none}
+  .demo-apercu{object-position:center top}
+  .demo-lancer-zone{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;padding:28px 20px;background:linear-gradient(180deg,rgba(0,0,70,.10),rgba(0,0,70,.55))}
+  .demo-lancer-zone .btn{width:auto;min-height:56px;padding:0 30px;font-size:17px;box-shadow:0 14px 30px -10px rgba(0,18,255,.6)}
 }
 
 /* ── Données de santé (bande signature) ── */
@@ -378,6 +411,7 @@ p{max-width:68ch}
     <a class="marque" href="/" aria-label="SwiftyPharm, accueil"><b>Swifty</b>Pharm<span>Pro</span></a>
     <nav class="nav" aria-label="Sections de la page">
       <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#demo">Démo</a>
       <a href="#donnees-de-sante">Données de santé</a>
       <a href="#supports">Supports</a>
       <a href="#tarifs">Tarifs</a>
@@ -393,6 +427,7 @@ p{max-width:68ch}
   <nav class="menu-mobile" id="menu-mobile" aria-label="Sections de la page" hidden>
     <ul>
       <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+      <li><a href="#demo">Démo</a></li>
       <li><a href="#donnees-de-sante">Données de santé</a></li>
       <li><a href="#supports">Supports</a></li>
       <li><a href="#tarifs">Tarifs</a></li>
@@ -413,6 +448,7 @@ p{max-width:68ch}
       <p class="chapo">SwiftyPharm donne à votre pharmacie une page mobile qui s'ouvre d'un geste, depuis une plaque NFC au comptoir ou un sticker dans la file d'attente. Envoi d'ordonnance, avis Google, réseaux sociaux, horaires : tout y est, sans application et sans abonnement.</p>
       <div class="actions">
         <a class="btn btn--plein" href="#contact">Demander un devis</a>
+        <a class="btn btn--contour" href="#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>Voir la démo</a>
         <a class="btn btn--contour" href="#tarifs">Voir les tarifs</a>
       </div>
       <ul class="essentiels">
@@ -496,6 +532,41 @@ p{max-width:68ch}
         <div class="exemples" id="exemples" hidden></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ══ DÉMO DU BACK OFFICE ══
+     Le vrai back office en mode démo (?demo=1) : pharmacie fictive, rien
+     n'est lu ni écrit en base. Ordinateur : intégré ici, chargé à
+     l'approche. Téléphone : aperçu, puis plein écran. -->
+<section class="section" id="demo">
+  <div class="conteneur">
+    <h2>Le back office en 1 minute</h2>
+    <p class="chapo">Visitez l'espace de gestion d'une pharmacie fictive, la Pharmacie des Tilleuls. Le guide vous montre l'essentiel, étape par étape. Ensuite, explorez librement&nbsp;: rien n'est enregistré.</p>
+
+    <div class="demo-cadre">
+      <div class="demo-barre" aria-hidden="true">
+        <span class="demo-points"><i></i><i></i><i></i></span>
+        <span class="demo-url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>swiftypharm.fr/backoffice</span>
+        <span class="demo-badge">Démo</span>
+      </div>
+      <div class="demo-ecran" id="demo-ecran">
+        <picture>
+          <source media="(max-width: 899px)" srcset="/assets/guide/apercu-demo-mobile.jpg" width="780" height="1200">
+          <img class="demo-apercu" src="/assets/guide/apercu-demo.jpg" width="1605" height="1110" loading="lazy" alt="Le tableau de bord du back office SwiftyPharm de la Pharmacie des Tilleuls, pharmacie fictive">
+        </picture>
+        <iframe id="demo-iframe" title="Démo interactive du back office SwiftyPharm" data-src="/backoffice.html?demo=1&amp;tour=pro"></iframe>
+        <div class="demo-lancer-zone">
+          <button type="button" class="btn btn--plein" id="demo-lancer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Lancer la démo</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="demo-notes">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pharmacie fictive</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rien n'est enregistré</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 minute, 11 étapes</li>
+    </ul>
   </div>
 </section>
 
@@ -853,6 +924,14 @@ p{max-width:68ch}
 
 </main>
 
+<!-- Démo en plein écran (téléphone et tablette) -->
+<div class="demo-plein" id="demo-plein" role="dialog" aria-modal="true" aria-label="Démo du back office SwiftyPharm" hidden>
+  <div class="demo-plein-barre">
+    <span>Démo · Pharmacie des Tilleuls</span>
+    <button type="button" id="demo-fermer">Fermer<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
 <footer class="pied">
   <div class="conteneur">
     <a class="marque" href="/"><b>Swifty</b>Pharm</a>
@@ -943,7 +1022,7 @@ const EXEMPLES = [
   btn.addEventListener('click', function(){ basculer(menu.hidden); });
   menu.addEventListener('click', function(e){ if (e.target.closest('a')) basculer(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { basculer(false); btn.focus(); } });
-  window.addEventListener('resize', function(){ if (window.innerWidth > 1100 && !menu.hidden) basculer(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1200 && !menu.hidden) basculer(false); });
 })();
 
 // ── Vidéo de présentation ──
@@ -1033,6 +1112,70 @@ const EXEMPLES = [
       bouton.disabled = false;
       bouton.textContent = 'Envoyer ma demande';
       montrerErreur((e && e.message) ? e.message : 'L\'envoi a échoué. Vérifiez votre connexion et réessayez.');
+    }
+  });
+})();
+
+// ── Démo du back office ──
+// Ordinateur : la démo se charge à l'approche de la section et s'ouvre sur
+// la bulle de bienvenue (rien n'avance tout seul). Téléphone et tablette :
+// un aperçu, puis la démo en plein écran. « Demander un devis » dans la
+// démo descend jusqu'au formulaire, profil officine présélectionné.
+(function(){
+  const ecran = document.getElementById('demo-ecran');
+  const cadre = document.getElementById('demo-iframe');
+  const plein = document.getElementById('demo-plein');
+  if (!ecran || !cadre || !plein) return;
+  const SRC = cadre.dataset.src;
+  const grand = window.matchMedia('(min-width: 900px)');
+
+  function charger(){
+    if (!grand.matches || cadre.getAttribute('src')) return;
+    cadre.addEventListener('load', function(){ ecran.classList.add('pret'); }, { once: true });
+    cadre.src = SRC;
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entrees, obs){
+      if (entrees.some(function(e){ return e.isIntersecting; }) && grand.matches){ charger(); obs.disconnect(); }
+    }, { rootMargin: '400px 0px' }).observe(ecran);
+  } else charger();
+  grand.addEventListener && grand.addEventListener('change', function(){ if (grand.matches) charger(); });
+
+  const lancer = document.getElementById('demo-lancer');
+  function ouvrir(){
+    const f = document.createElement('iframe');
+    f.title = 'Démo interactive du back office SwiftyPharm';
+    f.src = SRC;
+    plein.appendChild(f);
+    plein.hidden = false;
+    document.body.classList.add('demo-ouverte');
+    document.getElementById('demo-fermer').focus();
+  }
+  function fermer(){
+    if (plein.hidden) return;
+    const f = plein.querySelector('iframe');
+    if (f) f.remove();
+    plein.hidden = true;
+    document.body.classList.remove('demo-ouverte');
+    lancer.focus({ preventScroll: true });
+  }
+  lancer.addEventListener('click', ouvrir);
+  document.getElementById('demo-fermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fermer(); });
+
+  // Messages venus de la démo (même origine uniquement)
+  window.addEventListener('message', function(e){
+    if (e.origin !== location.origin || !e.data || e.data.source !== 'swiftypharm-demo') return;
+    if (e.data.action === 'devis'){
+      fermer();
+      const form = document.getElementById('formulaire');
+      if (form){
+        const officine = form.querySelector('input[name=profil][value="officine"]');
+        if (officine && !officine.checked){ officine.checked = true; officine.dispatchEvent(new Event('change')); }
+        if (form.objet) form.objet.value = 'Devis plaques et stickers';
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function(){ const n = document.getElementById('f-nom'); if (n) n.focus({ preventScroll: true }); }, 700);
     }
   });
 })();

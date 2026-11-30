@@ -21,6 +21,8 @@
 
   <!-- EmailJS retiré : les ordonnances passent par /api/notify (Brevo, RGPD) -->
 
+  <!-- Démo de swiftypharm.fr/pro (?demo=1 uniquement) : pharmacie fictive -->
+  <script>if(/[?&]demo=1(&|#|$)/.test(location.search))document.write('<script src="/assets/guide/demo.js"><\/script>');</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = 'https://twewgozdynowoieyqrcf.supabase.co';

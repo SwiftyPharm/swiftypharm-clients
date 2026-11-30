@@ -324,7 +324,40 @@ exports.handler = async (event) => {
       evt('ordonnance'), evt('avis'), evt('reseau'),
       compter('commandes?select=id&pharmacie_slug=eq.' + encodeURIComponent(slugS) + '&' + periode).catch(() => null),
     ]);
-    return json(200, { ok: true, depuis: de, jusqua: a, ordonnances, avis, reseaux, commandes });
+
+    // Série jour par jour pour le graphique du back office (option « serie »).
+    // Toujours des nombres : on ne lit que le type et la date de chaque ligne.
+    // Un échec n'empêche jamais les totaux de partir.
+    let serie = null;
+    if (body.serie) {
+      try {
+        const lire = async (table, filtre, colonnes) => {
+          const lignes = [];
+          for (let page = 0; page < 20; page++) {          // 20 000 lignes au plus
+            const lot = await sb(table + '?select=' + colonnes + '&' + filtre + '&' + periode
+              + '&order=created_at.asc&limit=1000&offset=' + (page * 1000));
+            if (!Array.isArray(lot) || !lot.length) break;
+            lignes.push(...lot);
+            if (lot.length < 1000) break;
+          }
+          return lignes;
+        };
+        const [evts, cmds] = await Promise.all([
+          lire('evenements', 'slug=eq.' + encodeURIComponent(slugS), 'type,created_at'),
+          lire('commandes', 'pharmacie_slug=eq.' + encodeURIComponent(slugS), 'created_at'),
+        ]);
+        // Jours à l'heure de Paris : AAAA-MM-JJ
+        const jourParis = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
+        const cle = (t) => jourParis.format(new Date(t));
+        const jours = new Map();
+        for (let t = debut; t < fin; t += 6 * 3600000) { const k = cle(t); if (!jours.has(k)) jours.set(k, { j: k, o: 0, a: 0, r: 0, c: 0 }); }
+        const champ = { ordonnance: 'o', avis: 'a', reseau: 'r' };
+        for (const e of evts) { const x = jours.get(cle(e.created_at)); if (x && champ[e.type]) x[champ[e.type]]++; }
+        for (const c of cmds) { const x = jours.get(cle(c.created_at)); if (x) x.c++; }
+        serie = Array.from(jours.values());
+      } catch (e) { console.error('stats serie', e.message); serie = null; }
+    }
+    return json(200, { ok: true, depuis: de, jusqua: a, ordonnances, avis, reseaux, commandes, ...(serie ? { serie } : {}) });
   }
 
   // ═══════════════════════════════════════════
